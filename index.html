@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fifth Avenue Bank</title>
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180-v2.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192-v2.png">
@@ -86,8 +86,12 @@ body{
 /* ===== Top bar ===== */
 .bar{
   position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
-  gap:10px;padding:14px 16px 12px;background:rgba(5,8,14,.92);
+  gap:10px;padding:calc(14px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left));background:rgba(5,8,14,.92);
   backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.04);
+}
+/* 全屏/主屏幕模式下，状态栏是浮在页面上的；强制给顶部留出刘海+状态栏高度 */
+@media (display-mode: standalone), (display-mode: fullscreen){
+  .bar{padding-top:max(52px, calc(14px + env(safe-area-inset-top)))}
 }
 .bar-brand{display:flex;align-items:center;gap:9px;min-width:0}
 .logo{width:28px;height:28px;flex:0 0 28px;border-radius:50%;border:1px solid var(--goldLine);
